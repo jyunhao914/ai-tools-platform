@@ -1,25 +1,14 @@
 {
   "status": "released",
-  "version": "0.1.80",
-  "filename": "presentation-studio-text-0.1.80.zip",
-  "sha256": "b6486c21277b4b28008b6e64618cfc0d1e9db5c50722ffad0e2081b5c9c9e57e",
-  "bytes": 2544962,
-  "release_date": "2026-11-29",
   "supported_client": "chatgpt_plugin",
-  "download_url": "https://drive.google.com/file/d/19xlBnSMTd9xPWlMbM53xed6rVLCFSUeH/view",
-  "work_entry": {
-    "scope": "confirmed_job_in_web_work",
-    "start": "skills/studio-production/references/work-start.md",
-    "layout": "skills/studio-production/scripts/compose-refined.py",
-    "composition_review": "skills/studio-production/scripts/refined-design.py",
-    "source_labels": "skills/studio-production/scripts/source-chart-labels.py",
-    "chart_workbook": "skills/studio-production/scripts/native-combo-workbook.py",
-    "linked_chart_aspect": "skills/studio-production/scripts/linked-chart-aspect.py",
-    "picture_caption_spacing": "skills/studio-production/scripts/google-caption-spacing.py",
-    "chart_repair": "skills/studio-production/scripts/linked-chart-run.py",
-    "finish": "skills/studio-production/scripts/work-foreground.mjs",
-    "final_acceptance": "Read each delivered artifact in its own format, then send the links immediately in this Work. The Google deck needs its native API, rendered PDF and image or page thumbnails. Skip Google Slides to PPTX conversion and browser download permissions.",
-    "instruction": "Read the matching package and start from the confirmed source and accepted media permissions. For editable charts, compare the real Google render with the source labels and both axis scales. Apply each indicated repair, refresh and read back the same linked chart, then verify before delivering.",
-    "release_url": "https://jyunhao914.github.io/ai-tools-platform/presentation-studio/work/0.1.80/release.json"
+  "version": "0.1.81",
+  "filename": "presentation-studio-text-0.1.81.zip",
+  "bytes": 2531878,
+  "sha256": "9fdd4ece1957178df34a0f3cfeddbf655609885c41b4f06ac5c8f349163a35c6",
+  "download_url": "https://drive.google.com/file/d/13-Fjka7VFwLORNPcMwQqeleLwp4WTSbl/view",
+  "release_date": "2026-11-30",
+  "chat_entry": {
+    "scope": "current_chat",
+    "release_url": "https://jyunhao914.github.io/ai-tools-platform/presentation-studio/chat/0.1.81/release.json"
   }
 }
