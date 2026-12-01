@@ -486,6 +486,7 @@
   "pages": [
     "簡報製作",
     "簡報轉影片",
+    "海報製作",
     "工具箱"
   ],
   "gemUrl": "https://gemini.google.com/gem/1-I-HEXLdgeStt9PmL-dla2q8Blq3Omop?usp=sharing",
@@ -536,6 +537,12 @@
     {
       "name": "簡報轉影片",
       "ico": "assets/cat-video-mono.jpg",
+      "desc": "",
+      "children": []
+    },
+    {
+      "name": "海報製作",
+      "ico": "",
       "desc": "",
       "children": []
     },
