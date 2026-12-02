@@ -5,7 +5,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' script.google.com *.googleusercontent.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com; img-src * data: blob:; connect-src 'self' script.google.com *.googleapis.com *.googleusercontent.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
-<link rel="preload" as="script" href="tools/atelier/entrance.js?v=fast-street-1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jyunhao AI工具資源平台</title>
 <meta name="description" content="Jyunhao AI工具資源平台 — 為教師、學生、行政與影音製作人員整合實用 AI 科技工具、教學與資源，提升每日工作效能。">
@@ -625,12 +624,18 @@ html.lite .hero-card,html.lite .card{transition:none}
 .icb-dialog .icb-actions button{padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--card);color:var(--text);transition:all .15s}
 .icb-dialog .icb-actions button.icb-primary{background:var(--accent);color:#fff;border:none}
 .brand-directory{max-width:1100px;margin:24px auto;padding:20px;color:var(--text);font-size:14px;line-height:1.8;overflow-wrap:anywhere}.brand-directory h2{font-size:18px}.brand-directory summary{cursor:pointer}.brand-directory a{color:var(--accent)}.brand-directory ul{padding-left:22px}
+.town-film{max-width:960px;margin:auto;padding:24px}
+.town-film-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.town-film-heading h2{font-size:1.25rem}
+.town-film-heading a{color:inherit;text-underline-offset:3px}
+.town-film video{display:block;width:100%;aspect-ratio:16/9;background:#243b37;object-fit:contain}
+@media (max-width:600px) and (orientation:portrait){.town-film video{aspect-ratio:9/16;max-height:75vh}}
+@media print{.town-film{display:none}}
 </style>
 <link rel="stylesheet" href="assets/ui-refresh.css?v=20261116-1">
 <link rel="stylesheet" href="assets/community.css?v=1">
 </head>
 <body>
-<script src="tools/atelier/entrance.js?v=fast-street-1"></script>
 <noscript>
 <h1>Jyunhao AI工具資源平台</h1>
 <p>為教師、學生、行政與影音製作人員整合最新 AI 科技工具的免費平台。內容包含：NotebookLM 簡報生成風格檔、Gemini Gem 海報製作、AI 畫質修復、簡報轉配音影片（VoxSlide）、iPhone 課程錄影（SlideCast）、Photoshop 文字移除自動化（PS Auto）、消除模糊討好 AI 對話工具、證書／桌牌／名牌產生器等。</p>
@@ -713,6 +718,11 @@ html.lite .hero-card,html.lite .card{transition:none}
 <section class="brand-directory" aria-labelledby="brand-directory-title"><h2 id="brand-directory-title">關於 Jyunhao AI工具資源平台</h2><p>由 Jyunhao 建立，整理 AI 工具、簡報製作與教學資源，協助教師、學生、行政與影音製作人員尋找實用工具。</p><details><summary>瀏覽公開工具與教學文章</summary><ul><li><a href="cards/academic-poster-studio.html">論文海報工作室</a></li><li><a href="cards/presentation-studio.html">Presentation Studio｜簡報工作室</a></li><li><a href="cards/outline-gpt.html">簡報大綱產生器 GPTs</a></li><li><a href="cards/1774336711150_2.html">風格檔：扁平插畫漸層背景粉紅色系</a></li><li><a href="cards/1774336711150_3.html">風格檔：扁平插畫白背景藍色系</a></li><li><a href="cards/1774336711150_1.html">風格檔：扁平插畫明亮暖色</a></li><li><a href="cards/gpt_qrcode_generator_1.html">QR Code 產生器 — 貼上網址，拿到印得出來的 QR 圖檔</a></li><li><a href="cards/1774336711150_6.html">智能修復畫質</a></li><li><a href="cards/1774336711150_0.html">PDF &amp; Image to PPT</a></li><li><a href="cards/1774422838992.html">Notebook LM 簡報中控：先問需求、確認大綱才生成，PPTX 與工作室簡報雙軌產出</a></li><li><a href="cards/1776513173234.html">Voicebox — 一份簡報進去，一部有聲影片出來</a></li><li><a href="cards/1776533629224.html">SlideCast — iPhone 變成你的攝影棚</a></li><li><a href="cards/1776758318806.html">Storybook 故事繪本生成</a></li><li><a href="cards/desk_card_generator_1.html">桌牌產生器</a></li><li><a href="cards/name_tag_generator_1.html">名牌產生器</a></li><li><a href="cards/certificate_generator_1.html">證書產生器</a></li><li><a href="cards/passport_photo_gem_1.html">台灣護照照片助手 (Gemini Gem)</a></li><li><a href="cards/news_release_gem_1.html">新聞稿產生器 (Gemini Gem)</a></li><li><a href="cards/tool_minicut.html">Mini Cut — 影片剪輯轉檔工具(一鍵安裝)</a></li><li><a href="cards/1784863917877.html">消除模糊討好 — Gemini 版</a></li><li><a href="cards/1784863922944.html">消除模糊討好 — GPT 版</a></li><li><a href="cards/1785291000000.html">簡報講稿助手</a></li><li><a href="cards/image-reconstruction-guide.html">GPT 高解析原樣重建</a></li></ul></details></section>
 <!-- PUBLIC-DIRECTORY:END -->
 <footer class="footer" id="siteFooter"><span id="footerCopy">Jyunhao AI工具資源平台 · <a href="mailto:zxc80057@gmail.com">聯絡我們</a></span><span id="siteUpdated"></span><div class="nav-visit" id="navVisit" style="visibility:hidden"></div><span id="studentLoginDot" tabindex="0" role="button" aria-label="學員登入">學員登入</span></footer>
+<section class="town-film" aria-labelledby="town-film-title">
+  <div class="town-film-heading"><h2 id="town-film-title">映光街區</h2><a href="?view=town">探索互動街區 →</a></div>
+  <video id="townFilm" controls muted playsinline preload="none" aria-label="映光街區動畫"></video>
+</section>
+<script defer src="tools/atelier/entrance.js?v=footer-film-1"></script>
 
 </div>
 

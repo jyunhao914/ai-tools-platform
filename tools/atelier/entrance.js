@@ -1,5 +1,22 @@
 (() => {
   const url=new URL(location.href);
+  const base=new URL('.',document.currentScript.src);
+  const taiwanHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  function openingSource(preview,portrait){
+    const light=url.searchParams.get('light'),dayPreview=preview&&['park','rain'].includes(light);
+    const hour=dayPreview?12:taiwanHour;
+    let period=hour<5||hour>=19?'night':hour<9?'morning':hour<16?'noon':'dusk';
+    let wet=dayPreview&&light==='rain';
+    if(!dayPreview)try{
+      const data=JSON.parse(localStorage.getItem('atelier-taichung-current-v1'))?.data;
+      if(data&&Math.abs(Date.now()/1000-data.time)<5400)wet=data.precipitation>.015||data.weather_code>=51;
+    }catch{}
+    if(wet)period=period==='night'?'wet-night':'wet-noon';
+    return new URL('opening/'+period+'-'+(portrait?'portrait':'wide')+'.mp4',base);
+  }
+  const film=document.getElementById('townFilm');
+  film.poster=new URL(taiwanHour>=18||taiwanHour<6?'town-poster-night.webp':'town-poster.webp',base);
+  film.src=openingSource(false,matchMedia('(max-width:600px) and (orientation:portrait)').matches);
   if(url.searchParams.get('view')==='tools'){
     url.searchParams.delete('view');
     url.searchParams.delete('street');url.searchParams.delete('sight');url.searchParams.delete('light');
@@ -7,11 +24,9 @@
     return;
   }
   const exploreOnArrival=url.searchParams.get('view')==='town';
-  const navigation=performance.getEntriesByType('navigation')[0];
-  if(location.hash||url.searchParams.has('q')||url.searchParams.has('admin')||(!exploreOnArrival&&navigation?.type==='back_forward'))return;
+  if(!exploreOnArrival||location.hash||url.searchParams.has('q')||url.searchParams.has('admin'))return;
   const dialog=document.createElement('dialog');
   if(!dialog.showModal)return;
-  const base=new URL('.',document.currentScript.src);
   dialog.id='atelierEntrance';dialog.setAttribute('aria-label','AI 工具資源平台入口');
   dialog.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;overflow:hidden;background:#324744;color:#fff8e8;color-scheme:light;';
   const host=document.createElement('div'),view=host.attachShadow({mode:'open'});
@@ -48,7 +63,6 @@
   const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('world.css?v=fast-street-1',base);
   view.querySelector('style').after(style);
   const stage=view.querySelector('#scene'),enter=view.querySelector('.enter'),count=enter.querySelector('small');
-  const taiwanHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
   if(taiwanHour>=18||taiwanHour<6)stage.style.backgroundImage='url("'+new URL('town-poster-night.webp',base)+'")';
   let opening=null;
   function releaseOpening(){
@@ -57,23 +71,13 @@
   }
   function playOpening(){
     if(street||initialSight||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const light=url.searchParams.get('light'),dayPreview=exploreOnArrival&&['park','rain'].includes(light);
-    const hour=dayPreview?12:taiwanHour;
-    let period=hour<5||hour>=19?'night':hour<9?'morning':hour<16?'noon':'dusk';
-    let wet=dayPreview&&light==='rain';
-    if(!dayPreview)try{
-      const data=JSON.parse(localStorage.getItem('atelier-taichung-current-v1'))?.data;
-      if(data&&Math.abs(Date.now()/1000-data.time)<5400)wet=data.precipitation>.015||data.weather_code>=51;
-    }catch{}
-    if(wet)period=period==='night'?'wet-night':'wet-noon';
     const video=document.createElement('video');opening=video;
     video.className='opening';video.muted=true;video.playsInline=true;video.autoplay=true;
     video.setAttribute('aria-hidden','true');video.disablePictureInPicture=true;
     video.addEventListener('playing',()=>{
       video.classList.add('playing');stage.querySelector('.loader')?.remove();startClock();
     },{once:true});
-    const shape=innerWidth<innerHeight?'portrait':'wide';
-    video.src=new URL('opening/'+period+'-'+shape+'.mp4',base);
+    video.src=openingSource(exploreOnArrival,innerWidth<innerHeight);
     stage.prepend(video);video.play().catch(()=>{if(opening===video)releaseOpening();});
   }
   const pause=view.querySelector('#pause'),nav=view.querySelector('#explore'),copy=view.querySelector('#copy');
