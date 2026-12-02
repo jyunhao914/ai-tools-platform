@@ -1,0 +1,46 @@
+.svg-installer-actions {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.svg-installer-actions a.svg-installer-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: min(100%, 20rem);
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  padding: .8rem 1.2rem;
+  border: 1px solid #7492ed;
+  border-radius: .75rem;
+  background: #2b50be;
+  color: #fff;
+  box-shadow: 0 3px 8px rgb(15 30 70 / 20%);
+  font: 700 1.125rem/1.4 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.svg-installer-actions .svg-installer-button svg {
+  flex: 0 0 1.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.svg-installer-actions a.svg-installer-button:hover {
+  background: #23439f;
+}
+
+.svg-installer-actions a.svg-installer-button:active {
+  background: #1d3785;
+}
+
+.svg-installer-actions a.svg-installer-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #3156be;
+}
+
+.svg-installer-actions .svg-installer-help {
+  margin: .7rem 0 0;
+}
