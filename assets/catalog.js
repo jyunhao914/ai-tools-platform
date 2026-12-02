@@ -947,7 +947,7 @@ function openArticleReader(card,fromRoute){
     }
   }catch(e){}
   _renderArticle(_localHtml);
-  if(card.downloadGrant && card.id!=='image-reconstruction-guide'){
+  if(card.downloadGrant && card.id!=='image-reconstruction-guide' && !$('articleContent').querySelector('form[data-grant-article="'+CSS.escape(card.id)+'"]')){
     var entry=document.createElement('div');
     entry.dataset.grantEntry=card.id;
     var link=document.createElement('a');
@@ -1079,9 +1079,13 @@ function showSkeleton(grid,count){
 }
 
 /* ====== KEYBOARD NAVIGATION ====== */
+function articlePopover(){
+  return 'popover' in HTMLElement.prototype ? $('articleContent').querySelector(':popover-open') : null;
+}
 document.addEventListener('keydown',function(e){
   /* Esc closes article overlay */
   if(e.key==='Escape'){
+    if(articlePopover())return;
     var artOverlay=$('articleOverlay');
     if(artOverlay&&artOverlay.classList.contains('show')){
       $('articleBack').click();
@@ -1880,8 +1884,12 @@ function hydrateInlineCopyBtns(container){
 })();
 
 document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape'&&e.key!=='Tab')return;
+  var popover=articlePopover();
+  if(popover&&e.key==='Escape')return;
   var panel=$('drawer').classList.contains('show')?$('drawer'):(_currentArticleId?$('articleOverlay'):null);
   if(!panel)return;
+  if(popover)panel=popover;
   if(e.key==='Escape'){if(_currentArticleId)closeArticleReader();else closeDrawer();return}
   if(e.key==='Tab'){
     var els=Array.from(panel.querySelectorAll('a[href],button,input,[tabindex="0"]')).filter(function(el){return !el.disabled&&el.getClientRects().length});

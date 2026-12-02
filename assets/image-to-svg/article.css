@@ -1,46 +1,29 @@
-.svg-installer-actions {
-  margin: 1.25rem 0 1.5rem;
+.svg-installer-button {
+  min-height: 44px;
+  padding: .7em 1.3em;
+  border: 0;
+  border-radius: 8px;
+  background: #16574c;
+  color: white;
+  font: inherit;
+  cursor: pointer;
 }
+.svg-installer-button:hover { background: #10483d; }
+.svg-installer-button:focus-visible { outline: 3px solid #cd8622; outline-offset: 3px; }
 
-.svg-installer-actions a.svg-installer-button {
-  box-sizing: border-box;
-  display: inline-flex;
-  width: min(100%, 20rem);
-  min-height: 3.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: .7rem;
-  padding: .8rem 1.2rem;
-  border: 1px solid #7492ed;
-  border-radius: .75rem;
-  background: #2b50be;
-  color: #fff;
-  box-shadow: 0 3px 8px rgb(15 30 70 / 20%);
-  font: 700 1.125rem/1.4 system-ui, sans-serif;
-  text-align: center;
-  text-decoration: none;
-}
-
-.svg-installer-actions .svg-installer-button svg {
-  flex: 0 0 1.4rem;
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
-.svg-installer-actions a.svg-installer-button:hover {
-  background: #23439f;
-}
-
-.svg-installer-actions a.svg-installer-button:active {
-  background: #1d3785;
-}
-
-.svg-installer-actions a.svg-installer-button:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 7px #3156be;
-}
-
-.svg-installer-actions .svg-installer-help {
-  margin: .7rem 0 0;
-}
+#image-to-svg-access{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid #b9cfc8;border-radius:20px;background:#fff;color:#173c35;box-shadow:0 20px 72px #082b3045;font:16px/1.6 system-ui,sans-serif;text-align:left;color-scheme:light}
+#image-to-svg-access::backdrop{background:rgba(8,28,27,.56)}
+#image-to-svg-access .grant-head{position:relative;background:linear-gradient(115deg,#13483f,#226156);color:#fff;padding:22px 62px 22px 24px}
+#image-to-svg-access .grant-head small{color:#d4e9df;font-size:13px;font-weight:550}
+#image-to-svg-access h3{margin:6px 0 0;padding:0;border:0;color:#fff;font-size:26px;line-height:1.3}
+#image-to-svg-access .grant-close{position:absolute;right:14px;top:14px;width:38px;height:38px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font:26px/1 system-ui;cursor:pointer}
+#image-to-svg-access .grant-body{padding:22px 24px 24px}
+#image-to-svg-access .grant-body p{margin:0 0 16px;color:#38534b;font-size:16px}
+#image-to-svg-code-form{margin-top:18px}
+#image-to-svg-code-form label{display:block;font-weight:650;margin-bottom:6px}
+#image-to-svg-code-form input{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #839f92;border-radius:8px;background:white;color:#183f35;font:inherit}
+#image-to-svg-code-form [role=status]:not(:empty){display:block;margin-top:8px}
+#image-to-svg-access button.grant-redeem{width:100%;border:0;cursor:pointer;font-family:inherit;}
+#image-to-svg-access .grant-redeem{display:block;margin-top:10px;padding:12px 14px;border-radius:10px;background:#18594c;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:650}
+#image-to-svg-access .grant-redeem:hover{background:#10483d}
+#image-to-svg-access :focus-visible{outline:3px solid #cd8622;outline-offset:2px}
