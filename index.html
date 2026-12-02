@@ -625,7 +625,7 @@ html.lite .hero-card,html.lite .card{transition:none}
 .icb-dialog .icb-actions button.icb-primary{background:var(--accent);color:#fff;border:none}
 .brand-directory{max-width:1100px;margin:24px auto;padding:20px;color:var(--text);font-size:14px;line-height:1.8;overflow-wrap:anywhere}.brand-directory h2{font-size:18px}.brand-directory summary{cursor:pointer}.brand-directory a{color:var(--accent)}.brand-directory ul{padding-left:22px}
 </style>
-<link rel="stylesheet" href="assets/ui-refresh.css?v=20261116-1">
+<link rel="stylesheet" href="assets/ui-refresh.css?v=masthead-visits-1">
 <link rel="stylesheet" href="assets/community.css?v=1">
 </head>
 <body>
@@ -649,7 +649,10 @@ html.lite .hero-card,html.lite .card{transition:none}
 <nav class="nav" id="nav">
   <div class="nav-logo">
     <span class="nav-logo-icon">J</span>
-    <a href="#" id="homeLink" aria-label="Jyunhao AI工具資源平台首頁"><span class="brand-full">Jyunhao AI工具資源平台</span><span class="brand-short">Jyunhao AI 工具</span></a>
+    <div class="brand-info">
+      <a href="#" id="homeLink" aria-label="Jyunhao AI工具資源平台首頁"><span class="brand-full">Jyunhao AI工具資源平台</span><span class="brand-short">Jyunhao AI 工具</span></a>
+      <p id="navVisit" role="status">累計瀏覽人次 — · 今日人次 —</p>
+    </div>
   </div>
   <div class="nav-tabs" id="navTabs" aria-label="工具分類"></div>
   <div class="student-badge" id="studentBadge" style="display:none">學員</div>
@@ -680,10 +683,7 @@ html.lite .hero-card,html.lite .card{transition:none}
 
 <section class="tools" id="tools">
   <div class="catalog-heading">
-    <div>
-      <h1 class="tools-head" id="toolsHead">推薦工具</h1>
-      <p id="navVisit" role="status" style="margin:4px 0 0;color:var(--text2);font-size:14px">累計瀏覽人次 — · 今日人次 —</p>
-    </div>
+    <h1 class="tools-head" id="toolsHead">推薦工具</h1>
     <div class="catalog-search" role="search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
       <input type="search" id="globalSearch" class="global-search" placeholder="搜尋工具或功能" aria-label="搜尋工具或功能" autocomplete="off">
