@@ -21,7 +21,6 @@ var _cbId=0;
 var CARDS=[];
 var PAGES=[];
 var GEM_URL="https://gemini.google.com/gem/1-I-HEXLdgeStt9PmL-dla2q8Blq3Omop?usp=sharing";
-var _statsData={};
 var _totalVisits=0;
 var _todayVisits=0;
 var _expandedTabs={};
@@ -676,7 +675,7 @@ function catalogSummary(card){
 }
 function articleLink(card,cls,label){
   var a=ce('a',cls,label);a.href='cards/'+encodeURIComponent(card.id)+'.html';
-  a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trackClick(card,null);openArticleReader(card)};
+  a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trackClick(card);openArticleReader(card)};
   return a;
 }
 function renderCatalogCard(grid,card){
@@ -702,10 +701,10 @@ function renderCatalogCard(grid,card){
   }else if(isCopy){
     var copyContent=card.copyContent||extra.copyContent||m3.c||card.linkUrl||'';
     var copy=ce('button','card-link',uiIcon('copy')+esc(card.linkBtnLabel||extra.linkBtnLabel||card.meta2||card.btnLabel||'複製內容'));copy.type='button';
-    copy.onclick=function(){copyText(copyContent).then(function(ok){if(!ok)return;flashBtn(copy,'已複製');toast('已複製');trackClick(card,null)})};foot.appendChild(copy);
+    copy.onclick=function(){copyText(copyContent).then(function(ok){if(!ok)return;flashBtn(copy,'已複製');toast('已複製');trackClick(card)})};foot.appendChild(copy);
   }else{
     var link=ce('a','card-link',uiIcon(isFile?'download':'external')+esc(isFile?'下載檔案':card.linkBtnLabel||extra.linkBtnLabel||card.meta2||card.btnLabel||'開啟工具'));
-    link.href=(isFile?card.fileUrl:'')||card.linkUrl||'#';link.target='_blank';link.rel='noopener noreferrer';link.onclick=function(){trackClick(card,null)};foot.appendChild(link);
+    link.href=(isFile?card.fileUrl:'')||card.linkUrl||'#';link.target='_blank';link.rel='noopener noreferrer';link.onclick=function(){trackClick(card)};foot.appendChild(link);
   }
   body.appendChild(foot);el.appendChild(body);grid.appendChild(el);
 }
@@ -735,16 +734,8 @@ function copyText(text){
 }
 
 /* ====== CLICK TRACKING ====== */
-function trackClick(card,viewsSpan){
-  /* \u4EE5 id \u70BA\u9375\u8A18\u6578\uFF08GAS Stats \u8868\uFF09\uFF0Ctitle \u50C5\u4F9B\u5831\u8868\u95B1\u8B80 */
-  card.views=(card.views||0)+1;
-  if(viewsSpan)viewsSpan.textContent='\uD83D\uDC41 '+card.views+' \u6B21\u9EDE\u95B1';
+function trackClick(card){
   gasAPI('recordClick',{title:card.title||'',id:card.id||''},null);
-}
-function cardViews(card){
-  var v=card.views||0;
-  var t=(_statsData&&_statsData[card.title])||0;
-  return Math.max(v,t); /* \u820A\u5361\u6B77\u53F2\u8A08\u6578\u5B58\u5728 title \u9375\uFF0C\u53D6\u8F03\u5927\u8005\u4E0D\u5012\u9000 */
 }
 
 /* ====== VIDEO EMBED URL ====== */
@@ -1245,7 +1236,7 @@ var CACHE_KEY='aitools_catalog_2026';
 var CACHE_TTL=300000; /* 5 min */
 
 function saveCache(obj){
-  try{obj._ts=Date.now();obj._ver=4;LS.set(CACHE_KEY,JSON.stringify(obj));
+  try{obj._ts=Date.now();obj._ver=5;LS.set(CACHE_KEY,JSON.stringify(obj));
   /* clear ALL old cache keys */
   try{['aitools_cache','aitools_v2','aitools_v3'].forEach(function(k){LS.rm(k)})}catch(e2){}
   }catch(e){}
@@ -1259,7 +1250,7 @@ function loadCache(){
     var obj;
     try{obj=JSON.parse(raw)}catch(pe){LS.rm(CACHE_KEY);return null}
     /* Validate cache: must have cards array with items and valid pages */
-    if(!obj||typeof obj!=='object'||!Array.isArray(obj.cards)||!obj.cards.length||!Array.isArray(obj.pages)||!obj.pages.length){
+    if(!obj||obj._ver!==5||!Array.isArray(obj.cards)||!obj.cards.length||!Array.isArray(obj.pages)||!obj.pages.length){
       LS.rm(CACHE_KEY);return null;
     }
     /* Expire cache after 1 hour */
@@ -1335,7 +1326,7 @@ function applyFullData(data,adminCards){
     if(data.cards&&data.cards.length)CARDS=data.cards;
     if(data.pages&&data.pages.length)PAGES=data.pages;
     if(data.gemUrl)GEM_URL=data.gemUrl;
-    var _s=data.stats||{};_statsData=_s.tools||_s;_totalVisits=_s.total||0;_todayVisits=_s.today||0;
+    var _s=data.stats||{};_totalVisits=_s.total||0;_todayVisits=_s.today||0;
     if(data.settings){_settings=data.settings;applyAnnouncement();applySEO();applySiteInfo();}
   }
   mergeAdminExtra(CARDS,adminCards);
@@ -1360,7 +1351,7 @@ function init(){
     CARDS=cache.cards;
     if(cache.nav&&cache.nav.length){NAV=cache.nav;PAGES=NAV.map(function(n){return n.name});HERO_META=NAV.map(function(n){return{ico:n.ico||'',desc:n.desc||''}});}
     else if(cache.pages&&cache.pages.length){PAGES=cache.pages;NAV=PAGES.map(function(p){return{name:p,children:[]}});}
-    if(cache.stats){_statsData=cache.stats.tools||cache.stats;_totalVisits=cache.stats.total||0;_todayVisits=cache.stats.today||0;}
+    if(cache.stats){_totalVisits=cache.stats.total||0;_todayVisits=cache.stats.today||0;}
     if(cache.settings){_settings=cache.settings;applyAnnouncement();applySEO();applySiteInfo();}
   }
   /* 1b. 權威資料源：repo 的 data.json + site.json（GitHub Pages 靜態檔，快且穩）。
@@ -1389,11 +1380,11 @@ function init(){
         if(d.pages&&d.pages.length)PAGES=d.pages;
         if(d.settings){_settings=d.settings;applyAnnouncement();applySEO();applySiteInfo();}
       }
-      if(d.stats&&!_statsFresh){var _s=d.stats;_statsData=_s.tools||_s;_totalVisits=_s.total||0;_todayVisits=_s.today||0;}
+      if(d.stats&&!_statsFresh){var _s=d.stats;_totalVisits=_s.total||0;_todayVisits=_s.today||0;}
       applyHashRoute();
       buildNavTabs();buildHeroGrid();renderCards();updateVisit();observeCards();checkArticleHash();
       if($('globalSearch').value.trim())runSearch();
-      saveCache({cards:CARDS,pages:PAGES,nav:NAV,stats:{total:_totalVisits,today:_todayVisits,tools:_statsData},settings:_settings});
+      saveCache({cards:CARDS,pages:PAGES,nav:NAV,stats:{total:_totalVisits,today:_todayVisits},settings:_settings});
     }).catch(function(){});
   }
   applyHashRoute();
@@ -1427,15 +1418,11 @@ function init(){
   /* If no cache: skeleton stays, nav/hero/counter all wait for API */
   /* If no cache, skeleton stays visible until API returns */
 
-  /* 2. GAS 只補「即時瀏覽數」：不覆蓋內容，掛了也不影響網站。
-     用輕量的 getStats（只回統計與各卡片數字）；整包 getData 要 6-9 秒。 */
   gasAPI('getStats',null,function(data){
-    if(!data||!data.ok)return;
-    var vmap=data.views||{};
-    var changed=false;
-    CARDS.forEach(function(c){if(vmap[c.id]!=null&&vmap[c.id]!==c.views){c.views=vmap[c.id];changed=true}});
-    if(data.stats){var _s=data.stats;_statsData=_s.tools||_s;_totalVisits=_s.total||0;_todayVisits=_s.today||0;updateVisit(true);}
-    if(changed&&!_searchActive){renderCards();}
+    if(!data||!data.ok||!data.stats)return;
+    _totalVisits=data.stats.total;
+    _todayVisits=data.stats.today;
+    updateVisit(true);
   });
 
   /* Failsafe: if data never arrives after 20s, show error with reload button */
