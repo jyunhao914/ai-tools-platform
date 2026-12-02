@@ -750,7 +750,15 @@ function renderCatalogCard(grid,card){
   body.appendChild(ce('p','card-desc',esc(catalogSummary(card))));
   var foot=ce('div','card-foot');
   if(isArticle){
-    if(downloadOptions(card).length)foot.appendChild(articleLink(card,'card-details','使用說明'));
+    var items=downloadOptions(card);
+    if(items.length){
+      foot.appendChild(articleLink(card,'card-details','使用說明'));
+      var label=card.id==='presentation-studio'?'下載外掛':items[0].label==='App Store'?'App Store':'下載工具';
+      var dl=ce(items.length===1?'a':'button','card-link',uiIcon('download')+esc(label));
+      if(items.length===1)setDownloadLink(dl,items[0],card);
+      else{dl.type='button';dl.setAttribute('aria-haspopup','dialog');dl.setAttribute('aria-label','下載 '+title);dl.onclick=function(){showDownloads(card,items,dl)}}
+      foot.appendChild(dl);
+    }else foot.appendChild(articleLink(card,'card-link',esc('閱讀教學')+uiIcon('arrow')));
   }else if(isCopy){
     var copyContent=card.copyContent||extra.copyContent||m3.c||card.linkUrl||'';
     var copy=ce('button','card-link',uiIcon('copy')+esc(card.linkBtnLabel||extra.linkBtnLabel||card.meta2||card.btnLabel||'複製內容'));copy.type='button';
