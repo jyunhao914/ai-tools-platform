@@ -1,22 +1,6 @@
 (() => {
   const url=new URL(location.href);
   const base=new URL('.',document.currentScript.src);
-  const taiwanHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
-  function openingSource(preview,portrait){
-    const light=url.searchParams.get('light'),dayPreview=preview&&['park','rain'].includes(light);
-    const hour=dayPreview?12:taiwanHour;
-    let period=hour<5||hour>=19?'night':hour<9?'morning':hour<16?'noon':'dusk';
-    let wet=dayPreview&&light==='rain';
-    if(!dayPreview)try{
-      const data=JSON.parse(localStorage.getItem('atelier-taichung-current-v1'))?.data;
-      if(data&&Math.abs(Date.now()/1000-data.time)<5400)wet=data.precipitation>.015||data.weather_code>=51;
-    }catch{}
-    if(wet)period=period==='night'?'wet-night':'wet-noon';
-    return new URL('opening/'+period+'-'+(portrait?'portrait':'wide')+'.mp4',base);
-  }
-  const film=document.getElementById('townFilm');
-  film.poster=new URL(taiwanHour>=18||taiwanHour<6?'town-poster-night.webp':'town-poster.webp',base);
-  film.src=openingSource(false,matchMedia('(max-width:600px) and (orientation:portrait)').matches);
   if(url.searchParams.get('view')==='tools'){
     url.searchParams.delete('view');
     url.searchParams.delete('street');url.searchParams.delete('sight');url.searchParams.delete('light');
@@ -63,23 +47,8 @@
   const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('world.css?v=fast-street-1',base);
   view.querySelector('style').after(style);
   const stage=view.querySelector('#scene'),enter=view.querySelector('.enter'),count=enter.querySelector('small');
+  const taiwanHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
   if(taiwanHour>=18||taiwanHour<6)stage.style.backgroundImage='url("'+new URL('town-poster-night.webp',base)+'")';
-  let opening=null;
-  function releaseOpening(){
-    if(!opening)return;
-    opening.pause();opening.removeAttribute('src');opening.load();opening.remove();opening=null;
-  }
-  function playOpening(){
-    if(street||initialSight||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const video=document.createElement('video');opening=video;
-    video.className='opening';video.muted=true;video.playsInline=true;video.autoplay=true;
-    video.setAttribute('aria-hidden','true');video.disablePictureInPicture=true;
-    video.addEventListener('playing',()=>{
-      video.classList.add('playing');stage.querySelector('.loader')?.remove();startClock();
-    },{once:true});
-    video.src=openingSource(exploreOnArrival,innerWidth<innerHeight);
-    stage.prepend(video);video.play().catch(()=>{if(opening===video)releaseOpening();});
-  }
   const pause=view.querySelector('#pause'),nav=view.querySelector('#explore'),copy=view.querySelector('#copy');
   const audio=view.querySelector('#audio');
   let sound,roomActive=false;
@@ -131,7 +100,7 @@
   function stopCountdown(){counting=false;clearInterval(clock);count.hidden=true;}
   function enterPlatform(){
     if(!dialog.open)return;
-    stopCountdown();clearTimeout(loadingTimer);clearTimeout(clockFallback);listeners.abort();releaseOpening();sound?.close();
+    stopCountdown();clearTimeout(loadingTimer);clearTimeout(clockFallback);listeners.abort();sound?.close();
     document.documentElement.style.overflow=previousOverflow;
     if(exploreOnArrival){url.searchParams.delete('view');url.searchParams.delete('street');url.searchParams.delete('sight');url.searchParams.delete('light');history.replaceState(history.state,'',url);}
     dialog.close();dialog.remove();
@@ -202,7 +171,6 @@
   function receive(event){
     if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.channel!=='atelier')return;
     const {type,paused,place}=event.data;
-    if(type==='aligned'){releaseOpening();return;}
     if(type==='cue'){sound?.cue(event.data.name);return;}
     if(type==='toolsFor'){stationCatalog(event.data.station);return;}
     if(type==='climate'){
@@ -221,8 +189,6 @@
     if(type==='explore'){stopCountdown();return;}
     if(type==='place'||type==='travel'){if(type==='place'){roomActive=['film','record','podcast','store'].includes(place);sound?.room(roomActive);}showPlace(place,type==='travel');return;}
     if(type==='ready'){
-      if(opening&&opening.currentTime>0&&!paused)post('alignOpening',{seconds:opening.currentTime});
-      else releaseOpening();
       clearTimeout(loadingTimer);stage.className='ready';stage.querySelector('.loader')?.remove();
       pause.hidden=false;nav.hidden=false;climate.hidden=false;showPlace('street',false);startClock();
       if(exploreOnArrival&&['rain','park'].includes(url.searchParams.get('light'))){
@@ -263,7 +229,7 @@
   document.addEventListener('visibilitychange',()=>{syncClock();sound?.visibility();},options);
   window.addEventListener('pagehide',()=>sound?.close(),options);
   dialog.showModal();document.documentElement.style.overflow='hidden';
-  playOpening();stage.append(frame);
+  stage.append(frame);
   const clockFallback=setTimeout(startClock,1500);
   // Even a failed module request leaves the separate catalog link usable throughout.
   loadingTimer=setTimeout(()=>poster(false),24000);
