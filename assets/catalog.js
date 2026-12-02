@@ -465,22 +465,15 @@ document.addEventListener('click',closeNavMenus);
 window.addEventListener('scroll',closeNavMenus);
 window.addEventListener('resize',closeNavMenus);
 
-/* 快照與 GAS 的加總值會差幾次，先顯示再更新會看到數字跳動。
-   → 等 GAS 新鮮值（現約 2.7 秒）才顯示；GAS 掛掉時 6 秒後退回快照值。 */
-var _visitReady=false,_statsFresh=false;
-setTimeout(function(){if(!_visitReady){_visitReady=true;updateVisit()}},6000);
+/* Show the saved total while the live counters load. Only live data has today's count. */
+var _statsFresh=false;
 function updateVisit(isFresh){
-  if(isFresh){_visitReady=true;_statsFresh=true;}
-  var n=totalViews();
-  if(n>0||_statsFresh){
-    document.dispatchEvent(new CustomEvent('catalog-visits',{detail:{total:n,today:_statsFresh?Math.max(0,Number(_todayVisits)||0):null}}));
-  }
-  if(!_visitReady)return;
-  var el=$('navVisit');
-  if(n>0||_statsFresh){
-    el.innerHTML='\uD83D\uDC41 '+n.toLocaleString()+' \u6B21\u700F\u89BD'+' <span>\u00B7 \u4ECA\u65E5 '+_todayVisits.toLocaleString()+'</span>';
-    el.style.visibility='visible';
-  }
+  if(isFresh)_statsFresh=true;
+  var total=totalViews();
+  if(!total&&!_statsFresh)return;
+  var today=_statsFresh?Math.max(0,Number(_todayVisits)||0):null;
+  $('navVisit').textContent='累計瀏覽人次 '+total.toLocaleString('zh-TW')+' · 今日人次 '+(today===null?'—':today.toLocaleString('zh-TW'));
+  document.dispatchEvent(new CustomEvent('catalog-visits',{detail:{total:total,today:today}}));
 }
 
 /* ====== HERO CARDS ====== */
