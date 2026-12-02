@@ -128,6 +128,26 @@
       "pinned": false
     },
     {
+      "id": "image-to-svg",
+      "type": "article",
+      "title": "Image to SVG｜Mac 離線圖片轉向量圖",
+      "desc": "在 Apple Silicon Mac 上把點陣圖片轉成可編輯的 SVG。用 AI 重繪圖表、追蹤插畫輪廓或調整照片漸層，安裝檔內含離線模型。",
+      "content": "在 Apple Silicon Mac 上把點陣圖片轉成可編輯的 SVG。用 AI 重繪圖表、追蹤插畫輪廓或調整照片漸層，安裝檔內含離線模型。",
+      "extra": "{\"content\":\"<p>手上只有一張 PNG，想把插畫裡的燈塔換個顏色，或把圖案放大印成海報？<strong>Image to SVG</strong> 可以在 Apple Silicon Mac 上把 JPG、PNG 轉成向量路徑，再交給 Illustrator 調整。你可以讓 AI 重繪圖表，也可以沿著原圖的輪廓追蹤，在匯出前逐區改色。</p>\\n<p><a href=\\\"assets/reconstruction-access.html?article=image-to-svg\\\"><strong>領取 Mac 版安裝檔</strong></a>　需使用本文專屬下載驗證碼。首次領取可<a href=\\\"mailto:zxc80057@gmail.com?subject=申請%20Image%20to%20SVG%20下載授權\\\">聯絡管理員申請</a>。</p>\\n<h2>同一張圖片，該選哪個模式？</h2>\\n<ul><li><strong>一般模式</strong>適合線條明確的圖表、圖示與插畫。Unlimited-SVG 在本機重新繪製圖形。若圖中含數字或文字，可開啟並排檢視，先核對標籤與箭頭，再匯出。一般模式產生的文字會轉成字形外框。</li><li><strong>精細模式</strong>適合要沿用輪廓與配色的圖稿，也能把照片轉成分色插畫。可選細節等級、限制色數，或在保留原圖明暗時使用漸層。</li></ul>\\n<figure style=\\\"margin:1em 0\\\"><img src=\\\"assets/image-to-svg/editor.webp\\\" width=\\\"2160\\\" height=\\\"1316\\\" loading=\\\"lazy\\\" alt=\\\"Image to SVG 的並排檢視，左邊是原圖，右邊是轉換後的燈塔，最右側可切換模式、色數與填色。\\\" style=\\\"display:block;width:100%;height:auto;border-radius:12px\\\"><figcaption>開啟並排檢視，可同步放大原圖與向量圖，檢查欄杆和細線。</figcaption></figure>\\n<h2>用法一｜把插畫轉成可以重新配色的 SVG</h2>\\n<figure style=\\\"margin:1em 0\\\"><img src=\\\"assets/image-to-svg/lighthouse-compare.webp\\\" width=\\\"1240\\\" height=\\\"550\\\" loading=\\\"lazy\\\" alt=\\\"左側是燈塔插畫 PNG，右側是 Image to SVG 精細模式輸出的向量圖。兩者可比對塔身色帶、遠山與海面的細線。\\\" style=\\\"display:block;width:100%;height:auto;border-radius:12px\\\"><figcaption>實測用同一張 640 × 480 像素的燈塔插畫。右圖由 1.9.7 版轉換，再從輸出的 SVG 渲染。</figcaption></figure>\\n<ol><li>把圖片拖進視窗，選「精細模式」，將「影像類型」設為「圖稿」。用工具列的「並排檢視」放大觀察邊緣，像這張圖就可以先看燈塔的欄杆與海面上的細線。</li><li>若要限制成品牌色，在「色彩」選「自訂」，從原圖取色或修改色票。只想改塔身上的一個色塊，就到「進階選項」開啟「編輯分割」，用「填色」點選該區，再按「套用分割」。</li><li>點「匯出 SVG…」。之後用向量編輯器開啟，可選取個別路徑、改色或調整輪廓。</li></ol>\\n<h2>用法二｜讓照片的陰影與反光保留層次</h2>\\n<p>在精細模式將影像類型設成「相片」，色彩選「無上限」。展開「進階選項」，把「填色方式」從「平塗」切到「漸層光影」，觀察臉頰的陰影、物件的高光或布料的折痕。要保留更多髮絲、眉睫或材質線條，可把細節調到「高」，再切換「髮絲、眉睫與材質」比較結果。</p>\\n<p>如果交件需要讓設計師直接拖動 Illustrator 的封套網格，選「包絡漸層」。產生可用的封套區域後，點「匯出 Illustrator 封套（.ai）…」。這個步驟會開啟 Mac 上已安裝的 Adobe Illustrator。一般 SVG 可直接從 App 匯出。</p>\\n<h2>下載與安裝</h2>\\n<ol><li>確認使用配備 Apple Silicon 的 Mac，系統為 macOS 26 或以上。</li><li>向管理員索取本文專屬的驗證碼，點「領取 Mac 版安裝檔」。驗證碼自核發起 24 小時內有效，可兌換一次。按下確認後，請在領取頁顯示的期限內下載兩個分卷。</li><li>將 <code>Image-to-SVG-1.9.7.dmg</code> 和 <code>Image-to-SVG-1.9.7.002.dmgpart</code> 存在同一個資料夾，保留原檔名。兩個都下載完成後，雙擊第一個 <code>.dmg</code>，把 Image to SVG 拖進「應用程式」。</li></ol>\\n<p>1.9.7 版兩個分卷合計約 <strong>3.62 GB</strong>，已包含 Unlimited-SVG Q8 模型。完成安裝即可離線轉換，圖片會留在這台 Mac 上處理。</p>\\n\"}",
+      "category": "工具箱",
+      "page": "工具箱",
+      "coverImage": "assets/image-to-svg/cover.webp",
+      "imageUrls": [
+        "assets/image-to-svg/cover.webp"
+      ],
+      "permission": "public",
+      "visible": true,
+      "tag": "Mac App",
+      "linkUrl": "",
+      "publishDate": "2026-12-02T23:26:15+08:00",
+      "downloadGrant": true
+    },
+    {
       "id": "gpt_qrcode_generator_1",
       "category": "工具箱",
       "title": "QR Code 產生器 — 貼上網址，拿到印得出來的 QR 圖檔",
@@ -503,7 +523,7 @@
     "seo_og_image": "https://jyunhao914.github.io/ai-tools-platform/assets/og-hero.jpg?v=2",
     "announcement": "",
     "announcement_visible": "false",
-    "site_updated": "2026-12-02T05:01:10.390Z",
+    "site_updated": "2026-12-02T15:26:15.819Z",
     "site_scene": "",
     "home_featured": [
       "1785291000000",

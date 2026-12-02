@@ -9,11 +9,12 @@ const showTicket = () => {
 };
 const legacyArticle='image-reconstruction-guide';
 const articleParam=new URLSearchParams(location.search).get('article') ?? legacyArticle;
+const segmentedInstaller=articleParam==='image-to-svg';
 let ticket = location.hash.slice(1);
 async function post(action, data) {
   const response = await fetch(downloadApi,{method:'POST',body:new URLSearchParams({action,...data}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
   const result = await response.json();
-  if (!result.ok) throw Error(result.error === 'invalid' ? '憑證無效、已使用或已過期，請洽詢管理員。' : '服務暫時無法使用，請稍後重試。');
+  if (!result.ok) throw Error(result.error === 'invalid' ? '憑證無效、已使用或已過期，請洽詢管理員。' : result.error === 'update_required' ? '請重新整理頁面，再領取安裝檔。' : '服務暫時無法使用，請稍後重試。');
   return result;
 }
 const landing=new URL('reconstruction-access.html',document.currentScript.src);
@@ -74,7 +75,36 @@ if(articleParam!==legacyArticle){
 
   document.querySelector('main a[href^="mailto:"]').href='mailto:zxc80057@gmail.com';
 }
-if (ticket) showTicket();
+function showInstaller(parts,until){
+  if(!Array.isArray(parts)||parts.length!==2||!Number.isFinite(until)||until<=Date.now())return false;
+  const links=parts.map(part=>{
+    const url=new URL(part.url);
+    if(url.origin!=='https://release-assets.githubusercontent.com')throw Error('下載連結無效，請聯絡管理員。');
+    const link=document.createElement('a');
+    link.href=url.href;link.textContent=part.name;link.rel='noreferrer';link.referrerPolicy='no-referrer';
+    return link;
+  });
+  const list=element('installer-files');list.replaceChildren();
+  links.forEach(link=>{const li=document.createElement('li');li.append(link);list.append(li);});
+  element('installer-expiry').textContent='下載連結有效至 '+new Date(until).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'（台灣時間）。';
+  element('exchange').hidden=true;element('ready').hidden=true;element('installer').hidden=false;
+  return true;
+}
+// Keep the two links in this tab across a refresh while the redeemed ticket is in the fragment.
+function receiptKey(){return 'image-to-svg:parts:'+ticket;}
+if(segmentedInstaller){
+  element('ready').querySelector('p').textContent='按下確認後，會發出這份 Mac 安裝程式的兩個限時下載連結。請將兩個檔案存到同一個資料夾。';
+  element('download').textContent='取得兩個安裝檔連結';
+}
+if(ticket){
+  showTicket();
+  if(segmentedInstaller){
+    try {
+      const saved=JSON.parse(sessionStorage.getItem(receiptKey()));
+      if(saved&&!showInstaller(saved.parts,saved.until))sessionStorage.removeItem(receiptKey());
+    } catch { /* Storage is optional. */ }
+  }
+}
 element('copy').onclick = async () => {
   try {await navigator.clipboard.writeText(location.href);element('status').textContent='已複製臨時網址。';}
   catch {element('status').textContent='請複製瀏覽器網址列中的完整網址。';}
@@ -84,7 +114,13 @@ element('download').onclick = async () => {
   button.disabled=true;
   element('status').textContent='正在取得檔案…';
   try {
-    const result=await post('consumeRebuild',{article:articleParam,ticket});
+    const result=await post('consumeRebuild',{article:articleParam,ticket,...(segmentedInstaller?{delivery:'parts-v1'}:{})});
+    if(segmentedInstaller){
+      if(!showInstaller(result.parts,result.until))throw Error('下載連結已失效，請洽詢管理員。');
+      try {sessionStorage.setItem(receiptKey(),JSON.stringify({parts:result.parts,until:result.until}));} catch {}
+      element('status').textContent='授權已兌領。請依序下載以下兩個檔案。';
+      return;
+    }
     const bytes=Uint8Array.from(atob(result.data),ch=>ch.charCodeAt(0));
     const url=URL.createObjectURL(new Blob([bytes],{type:result.mime||'application/octet-stream'}));
     const link=document.createElement('a');
