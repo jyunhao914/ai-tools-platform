@@ -11,19 +11,19 @@
 .svg-installer-button:hover { background: #10483d; }
 .svg-installer-button:focus-visible { outline: 3px solid #cd8622; outline-offset: 3px; }
 
-#image-to-svg-access{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid #b9cfc8;border-radius:20px;background:#fff;color:#173c35;box-shadow:0 20px 72px #082b3045;font:16px/1.6 system-ui,sans-serif;text-align:left;color-scheme:light}
-#image-to-svg-access::backdrop{background:rgba(8,28,27,.56)}
-#image-to-svg-access .grant-head{position:relative;background:linear-gradient(115deg,#13483f,#226156);color:#fff;padding:22px 62px 22px 24px}
-#image-to-svg-access .grant-head small{color:#d4e9df;font-size:13px;font-weight:550}
-#image-to-svg-access h3{margin:6px 0 0;padding:0;border:0;color:#fff;font-size:26px;line-height:1.3}
-#image-to-svg-access .grant-close{position:absolute;right:14px;top:14px;width:38px;height:38px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font:26px/1 system-ui;cursor:pointer}
-#image-to-svg-access .grant-body{padding:22px 24px 24px}
-#image-to-svg-access .grant-body p{margin:0 0 16px;color:#38534b;font-size:16px}
-#image-to-svg-code-form{margin-top:18px}
-#image-to-svg-code-form label{display:block;font-weight:650;margin-bottom:6px}
-#image-to-svg-code-form input{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #839f92;border-radius:8px;background:white;color:#183f35;font:inherit}
-#image-to-svg-code-form [role=status]:not(:empty){display:block;margin-top:8px}
-#image-to-svg-access button.grant-redeem{width:100%;border:0;cursor:pointer;font-family:inherit;}
-#image-to-svg-access .grant-redeem{display:block;margin-top:10px;padding:12px 14px;border-radius:10px;background:#18594c;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:650}
-#image-to-svg-access .grant-redeem:hover{background:#10483d}
-#image-to-svg-access :focus-visible{outline:3px solid #cd8622;outline-offset:2px}
+:is(#image-to-svg-access,#af-screen-access){box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid #b9cfc8;border-radius:20px;background:#fff;color:#173c35;box-shadow:0 20px 72px #082b3045;font:16px/1.6 system-ui,sans-serif;text-align:left;color-scheme:light}
+:is(#image-to-svg-access,#af-screen-access)::backdrop{background:rgba(8,28,27,.56)}
+:is(#image-to-svg-access,#af-screen-access) .grant-head{position:relative;background:linear-gradient(115deg,#13483f,#226156);color:#fff;padding:22px 62px 22px 24px}
+:is(#image-to-svg-access,#af-screen-access) .grant-head small{color:#d4e9df;font-size:13px;font-weight:550}
+:is(#image-to-svg-access,#af-screen-access) h3{margin:6px 0 0;padding:0;border:0;color:#fff;font-size:26px;line-height:1.3}
+:is(#image-to-svg-access,#af-screen-access) .grant-close{position:absolute;right:14px;top:14px;width:38px;height:38px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font:26px/1 system-ui;cursor:pointer}
+:is(#image-to-svg-access,#af-screen-access) .grant-body{padding:22px 24px 24px}
+:is(#image-to-svg-access,#af-screen-access) .grant-body p{margin:0 0 16px;color:#38534b;font-size:16px}
+:is(#image-to-svg-code-form,#af-screen-code-form){margin-top:18px}
+:is(#image-to-svg-code-form,#af-screen-code-form) label{display:block;font-weight:650;margin-bottom:6px}
+:is(#image-to-svg-code-form,#af-screen-code-form) input{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #839f92;border-radius:8px;background:white;color:#183f35;font:inherit}
+:is(#image-to-svg-code-form,#af-screen-code-form) [role=status]:not(:empty){display:block;margin-top:8px}
+:is(#image-to-svg-access,#af-screen-access) button.grant-redeem{width:100%;border:0;cursor:pointer;font-family:inherit;}
+:is(#image-to-svg-access,#af-screen-access) .grant-redeem{display:block;margin-top:10px;padding:12px 14px;border-radius:10px;background:#18594c;color:white;text-align:center;text-decoration:none;font-size:16px;font-weight:650}
+:is(#image-to-svg-access,#af-screen-access) .grant-redeem:hover{background:#10483d}
+:is(#image-to-svg-access,#af-screen-access) :focus-visible{outline:3px solid #cd8622;outline-offset:2px}

@@ -10,6 +10,8 @@ const showTicket = () => {
 const legacyArticle='image-reconstruction-guide';
 const articleParam=new URLSearchParams(location.search).get('article') ?? legacyArticle;
 const segmentedInstaller=articleParam==='image-to-svg';
+const afScreenInstaller=articleParam==='af-screen';
+const signedInstaller=segmentedInstaller||afScreenInstaller;
 let ticket = location.hash.slice(1);
 async function post(action, data) {
   const response = await fetch(downloadApi,{method:'POST',body:new URLSearchParams({action,...data}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
@@ -81,7 +83,9 @@ function showInstaller(parts,until){
     const url=new URL(part.url);
     if(url.origin!=='https://release-assets.githubusercontent.com')throw Error('下載連結無效，請聯絡管理員。');
     const link=document.createElement('a');
-    link.href=url.href;link.textContent=part.name;link.rel='noreferrer';link.referrerPolicy='no-referrer';
+    link.href=url.href;link.textContent=afScreenInstaller
+      ? (part.name.endsWith('.dmg')?'macOS（Apple Silicon）':'Windows（x64）')+' · '+part.name
+      : part.name;link.rel='noreferrer';link.referrerPolicy='no-referrer';
     return link;
   });
   const list=element('installer-files');list.replaceChildren();
@@ -90,15 +94,20 @@ function showInstaller(parts,until){
   element('exchange').hidden=true;element('ready').hidden=true;element('installer').hidden=false;
   return true;
 }
-// Keep the two links in this tab across a refresh while the redeemed ticket is in the fragment.
-function receiptKey(){return 'image-to-svg:parts:'+ticket;}
+// Keep temporary links in this tab across a refresh.
+function receiptKey(){return articleParam+':parts:'+ticket;}
 if(segmentedInstaller){
   element('ready').querySelector('p').textContent='按下確認後，會發出這份 Mac 安裝程式的兩個限時下載連結。請將兩個檔案存到同一個資料夾。';
   element('download').textContent='取得兩個安裝檔連結';
+} else if(afScreenInstaller){
+  element('installer').querySelector('h2').textContent='選擇 AF Screen 安裝檔';
+  element('installer').querySelector('p').textContent='Mac 請開啟 .dmg 並將 AF Screen 拖入「應用程式」。Windows 請執行 .exe 安裝。';
+  element('ready').querySelector('p').textContent='按下確認後，請選擇你的電腦適用的安裝檔。';
+  element('download').textContent='取得安裝檔連結';
 }
 if(ticket){
   showTicket();
-  if(segmentedInstaller){
+  if(signedInstaller){
     try {
       const saved=JSON.parse(sessionStorage.getItem(receiptKey()));
       if(saved&&!showInstaller(saved.parts,saved.until))sessionStorage.removeItem(receiptKey());
@@ -114,11 +123,11 @@ element('download').onclick = async () => {
   button.disabled=true;
   element('status').textContent='正在取得檔案…';
   try {
-    const result=await post('consumeRebuild',{article:articleParam,ticket,...(segmentedInstaller?{delivery:'parts-v1'}:{})});
-    if(segmentedInstaller){
+    const result=await post('consumeRebuild',{article:articleParam,ticket,...(signedInstaller?{delivery:'parts-v1'}:{})});
+    if(signedInstaller){
       if(!showInstaller(result.parts,result.until))throw Error('下載連結已失效，請洽詢管理員。');
       try {sessionStorage.setItem(receiptKey(),JSON.stringify({parts:result.parts,until:result.until}));} catch {}
-      element('status').textContent='授權已兌領。請依序下載以下兩個檔案。';
+      element('status').textContent=afScreenInstaller?'授權已兌領。請選擇你的系統。':'授權已兌領。請依序下載以下兩個檔案。';
       return;
     }
     const bytes=Uint8Array.from(atob(result.data),ch=>ch.charCodeAt(0));
