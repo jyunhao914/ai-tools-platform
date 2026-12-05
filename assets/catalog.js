@@ -312,8 +312,8 @@ function renderHomeCards(grid){
 
 /* 空白 hash 顯示首頁。分類與文章沿用各自的網址。 */
 function applyHashRoute(){
+  if(articleRouteId())return;
   var h=decodeURIComponent(location.hash.slice(1));
-  if(h.indexOf('article=')===0)return;
   var parts=h.split('/');
   var top=parts[0],sub=parts[1]||'';
   _catalogView=top==='recent'?'recent':'recommended';
@@ -674,7 +674,7 @@ function catalogSummary(card){
   return text;
 }
 function articleLink(card,cls,label){
-  var a=ce('a',cls,label);a.href='cards/'+encodeURIComponent(card.id)+'.html';
+  var a=ce('a',cls,label);a.href=articleUrl(card).href;
   a.onclick=function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trackClick(card);openArticleReader(card)};
   return a;
 }
@@ -777,9 +777,7 @@ function showQrCode(text){
 }
 $('qrClose').onclick=function(){$('qrOverlay').classList.remove('show')};
 $('articleQr').onclick=function(){
-  var base=location.origin+location.pathname.replace(/\/(cards\/[^/]*|index\.html?)?$/,'');
-  var url=base+'/cards/'+_currentArticleId+'.html';
-  showQrCode(url);
+  showQrCode(articleUrl(_currentArticle).href);
 };
 
 /* ====== IMAGE COMPRESSION ====== */
@@ -906,15 +904,24 @@ function applySiteInfo(){
 }
 
 /* ====== ARTICLE READER (public) ====== */
-var _currentArticleId=null;
+var _currentArticle=null;
+
+function articleUrl(card){
+  var id=encodeURIComponent(card.id);
+  var publicPage=card.id&&/^[\w-]+$/.test(card.id)&&
+    (card.permission||'public')==='public'&&(cardExtra(card).permission||'public')==='public';
+  return new URL(publicPage?'cards/'+id+'.html':'#article='+id,document.baseURI);
+}
+
 function openArticleReader(card,fromRoute){
   var overlay=$('articleOverlay');
   _articleFocus=document.activeElement;
-  _currentArticleId=card.id;
-  /* 分享網址用 #article=；不要把路徑改成 /cards/<id>.html——那會把 document.baseURI
-     一起帶到 cards/ 底下，之後所有相對路徑（分類圖示、site.json、blocks.js、子頁 data.json）
-     都會多一層而 404。分享鈕與 QR 另外自己組 /cards/<id>.html，不受這裡影響。 */
-  if(!fromRoute)history.pushState(null,'',location.pathname.replace(/\/(cards\/[^/]*|index\.html?)?$/,'')+'/'+location.search+'#article='+encodeURIComponent(card.id));
+  _currentArticle=card;
+  if(!fromRoute){
+    var url=articleUrl(card);
+    url.search=location.search;
+    history.pushState(null,'',url);
+  }
   $('articleTitle').textContent=card.title||'';
   var cover=$('articleCover');
   if(card.coverImage){
@@ -966,9 +973,7 @@ function openArticleReader(card,fromRoute){
 
 /* Share article link — use /cards/id.html for proper OG on LINE/social */
 $('articleShare').onclick=function(){
-  var base=location.origin+location.pathname.replace(/\/(cards\/[^/]*|index\.html?)?$/,'');
-  var url=base+'/cards/'+_currentArticleId+'.html';
-  copyText(url).then(function(ok){if(ok)toast('已複製分享連結');});
+  copyText(articleUrl(_currentArticle).href).then(function(ok){if(ok)toast('已複製分享連結');});
 };
 
 /* Build Table of Contents from H2/H3 */
@@ -1009,24 +1014,38 @@ function hideArticleReader(){
   $('catalogShell').inert=false;
   if(_articleFocus&&_articleFocus.isConnected)_articleFocus.focus();
   document.body.style.overflow='';
-  _currentArticleId=null;
+  _currentArticle=null;
 }
 function closeArticleReader(){
   hideArticleReader();
-  var category=_activeTab?'#'+encodeURIComponent(_activeTab)+(_activeSub?'/'+encodeURIComponent(_activeSub):''):(_catalogView==='recent'?'#recent':'');
-  history.pushState(null,'',location.pathname.replace(/\/(cards\/[^/]*|index\.html?)?$/,'')+'/'+location.search+category);
+  var url=new URL(document.baseURI);
+  url.search=location.search;
+  url.hash=_activeTab?encodeURIComponent(_activeTab)+(_activeSub?'/'+encodeURIComponent(_activeSub):''):(_catalogView==='recent'?'recent':'');
+  history.pushState(null,'',url);
 }
 $('articleBack').onclick=closeArticleReader;
 $('articleBackBottom').onclick=closeArticleReader;
 
-/* Open article from URL hash on load */
-function checkArticleHash(){
-  var hash=location.hash;
-  if(hash.indexOf('#article=')===0){
-    var artId=hash.replace('#article=','');
-    var card=CARDS.find(function(c){return c.id===artId});
-    if(card&&isVisibleCard(card))openArticleReader(card,true);
+function articleRouteId(){
+  var match=location.pathname.match(/\/cards\/([\w-]+)\.html$/);
+  if(match)return match[1];
+  if(location.hash.indexOf('#article=')===0)return new URLSearchParams(location.hash.slice(1)).get('article');
+  return null;
+}
+
+function checkArticleRoute(){
+  var id=articleRouteId();
+  var card=id&&CARDS.find(function(c){return String(c.id)===id});
+  if(!card||!isVisibleCard(card))return false;
+  if(location.hash.indexOf('#article=')===0){
+    var url=articleUrl(card);
+    if(!url.hash){
+      url.search=location.search;
+      history.replaceState(history.state,'',url);
+    }
   }
+  if(card!==_currentArticle)openArticleReader(card,true);
+  return true;
 }
 
 /* ====== READING TIME ====== */
@@ -1336,7 +1355,7 @@ function applyFullData(data,adminCards){
   mergeAdminExtra(CARDS,adminCards);
   applyHashRoute();
   buildNavTabs();buildHeroGrid();renderCards();updateVisit();observeCards();
-  checkArticleHash();
+  checkArticleRoute();
 }
 
 /* ====== INIT ====== */
@@ -1386,7 +1405,7 @@ function init(){
       }
       if(d.stats&&!_statsFresh){var _s=d.stats;_totalVisits=_s.total||0;_todayVisits=_s.today||0;}
       applyHashRoute();
-      buildNavTabs();buildHeroGrid();renderCards();updateVisit();observeCards();checkArticleHash();
+      buildNavTabs();buildHeroGrid();renderCards();updateVisit();observeCards();checkArticleRoute();
       if($('globalSearch').value.trim())runSearch();
       saveCache({cards:CARDS,pages:PAGES,nav:NAV,stats:{total:_totalVisits,today:_todayVisits},settings:_settings});
     }).catch(function(){});
@@ -1441,11 +1460,8 @@ function init(){
   },20000);
 
   function restoreLocation(){
-    if(location.hash.indexOf('#article=')===0){
-      if(location.hash!=='#article='+encodeURIComponent(_currentArticleId))checkArticleHash();
-      return;
-    }
-    if(_currentArticleId)hideArticleReader();
+    if(checkArticleRoute())return;
+    if(_currentArticle)hideArticleReader();
     var prevTab=_activeTab,prevSub=_activeSub,prevView=_catalogView;
     applyHashRoute();
     var query=new URLSearchParams(location.search).get('q')||'';
@@ -1457,7 +1473,7 @@ function init(){
   }
   window.addEventListener('popstate',restoreLocation);
   window.addEventListener('hashchange',restoreLocation);
-  checkArticleHash();
+  checkArticleRoute();
 }
 
 /* ====== IMAGE EDIT TOOLBAR IN EDITOR ====== */
@@ -1887,10 +1903,10 @@ document.addEventListener('keydown',function(e){
   if(e.key!=='Escape'&&e.key!=='Tab')return;
   var popover=articlePopover();
   if(popover&&e.key==='Escape')return;
-  var panel=$('drawer').classList.contains('show')?$('drawer'):(_currentArticleId?$('articleOverlay'):null);
+  var panel=$('drawer').classList.contains('show')?$('drawer'):(_currentArticle?$('articleOverlay'):null);
   if(!panel)return;
   if(popover)panel=popover;
-  if(e.key==='Escape'){if(_currentArticleId)closeArticleReader();else closeDrawer();return}
+  if(e.key==='Escape'){if(_currentArticle)closeArticleReader();else closeDrawer();return}
   if(e.key==='Tab'){
     var els=Array.from(panel.querySelectorAll('a[href],button,input,[tabindex="0"]')).filter(function(el){return !el.disabled&&el.getClientRects().length});
     var first=els[0],last=els[els.length-1];

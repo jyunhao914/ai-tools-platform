@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' script.google.com *.googleusercontent.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src fonts.gstatic.com; img-src * data: blob:; connect-src 'self' script.google.com *.googleapis.com *.googleusercontent.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';">
+<!-- Keep relative links and assets rooted at the catalog when the reader updates the address. -->
+<base href="./">
 <link rel="preconnect" href="https://script.google.com" crossorigin>
 <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -816,7 +818,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 //# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
 </script>
 
-<script src="assets/catalog.js?v=article-grant-2"></script>
+<script src="assets/catalog.js?v=article-share-1"></script>
 <script src="blocks.js"></script>
 <script>
 /* ══ 網站區塊引擎：讀 site.json modules[]，渲染委派給 blocks.js ══ */
@@ -905,7 +907,7 @@ fetch('./site.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():nu
 <script>
 /* Administrator entry is independent of content loading and page rendering. */
 (function(){
-  var target=new URL('./manage.html',location.href).href;
+  var target=new URL('./manage.html',document.baseURI).href;
   function openAdmin(){window.location.assign(target);}
   if(new URLSearchParams(location.search).has('admin'))openAdmin();
   var count=0,lastClick=0;
