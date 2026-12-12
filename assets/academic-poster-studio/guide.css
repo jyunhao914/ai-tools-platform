@@ -33,3 +33,16 @@ html[data-theme=dark] .poster-guide {
 .poster-guide dd {margin:.25em 0 1.1em}
 .poster-guide ol,.poster-guide ul {padding-inline-start:1.5em}
 .poster-guide li::marker {color:var(--link);font-weight:700}
+.poster-guide .menu-examples {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap:1.2rem;
+  margin:1.25em 0 1.8em;
+}
+.poster-guide .menu-examples figure {min-width:0;margin:0}
+.poster-guide .menu-examples figcaption {margin:0 0 .75em;font-size:.95em;line-height:1.6}
+.poster-guide .menu-examples figcaption strong {display:block;color:var(--ink);font-size:1.12em;margin-bottom:.25em}
+.poster-guide .menu-examples a {display:block;cursor:zoom-in}
+.poster-guide .menu-examples img {margin:0;max-width:100%;background:white}
+.poster-guide .menu-examples a:hover img {border-color:var(--link)}
+@media(min-width:720px){.poster-guide .menu-examples figcaption{min-height:5.4em}}
