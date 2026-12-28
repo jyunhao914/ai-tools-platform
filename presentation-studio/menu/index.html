@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>備用表單｜Presentation Studio</title>
+<style>
+:root{--paper:#f6f7f2;--ink:#152f37;--muted:#536970;--accent:#11665e;--line:#d7e2df;--tint:#eaf6f0;--alert:#a13720;
+  font:16px/1.55 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box} [hidden]{display:none!important} body,h1,h2,p{margin:0} main{max-width:1050px;margin:auto;padding:32px 28px 56px}
+button,textarea{font:inherit;color:inherit} button,a,label{cursor:pointer} button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #187dce;outline-offset:3px}
+svg{height:1.25em;width:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand,.heading,.choice,.tabs a,#copy,.controls,.private{display:flex;align-items:center;gap:10px}
+.brand{color:var(--accent);font-weight:750;font-size:15px}.brand svg{height:26px;width:26px}
+h1{font-size:clamp(30px,3.4vw,40px);line-height:1.3;margin:14px 0 8px;letter-spacing:-.02em}
+.intro,.private,.hint,small,.help{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:24px 0 20px;background:#e2e9e4;padding:5px;border-radius:15px}
+.tabs a{color:#365455;justify-content:center;text-decoration:none;padding:11px 2px;border-radius:11px;font-weight:650;font-size:17px}
+.tabs a[aria-current]{color:white;background:var(--accent);box-shadow:0 2px 4px #11342a1a}
+.tabs a:not([aria-current]):hover{background:#f7faf7}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:20px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;min-width:0}
+aside{position:sticky;top:16px}
+.heading{justify-content:space-between;gap:4px;margin-bottom:10px}
+h2{font-size:19px;font-weight:720;line-height:1.5}
+.group+.group,.controls+.group{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.hint,small,.private,.help,#status{font-size:14px;line-height:1.55}
+.hint{margin:-4px 0 11px}.hint:empty{display:none}
+.skip{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;flex:none;padding:3px 2px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(152px,100%),1fr));gap:8px}
+.wide{grid-template-columns:1fr}
+.choice{padding:11px 12px;border-radius:11px;border:1px solid var(--line);line-height:1.45}
+.choice:hover{background:#f7faf9;border-color:var(--accent)}.choice:has(:checked){background:var(--tint);border-color:var(--accent)}
+input{margin:0;width:19px;height:19px;accent-color:var(--accent);flex:none}
+.choice:has(:checked) span{font-weight:680;color:var(--accent)}
+small{display:block;font-weight:400;margin-top:2px}
+.custom{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:8px}
+.custom .choice{border:0;padding:10px 3px 10px 12px;background:transparent;font-size:15px}
+textarea{min-width:0;width:100%;padding:10px 12px;line-height:1.5;border:1px solid #b9ceca;border-radius:10px;resize:vertical;display:block}
+textarea::placeholder{color:#637779}.custom textarea{flex:1 1 220px;min-height:46px;max-height:10rem;field-sizing:content}
+textarea[aria-invalid]{border-color:var(--alert)}
+.controls{gap:8px;flex-wrap:wrap;font-size:15px}
+.controls p{width:100%;color:var(--muted)}
+.controls button{border:1px solid var(--line);padding:9px 15px;border-radius:12px;flex:auto}
+.controls button[aria-pressed=true]{background:var(--tint);color:var(--accent);font-weight:700;border-color:var(--accent)}
+#count{font-size:14px;font-weight:650;color:var(--accent);background:var(--tint);border-radius:20px;padding:3px 12px}
+#answers{background:#f5f8f6;border-color:var(--line);font-size:15px;line-height:1.7;padding:14px;max-height:40vh;min-height:7em}
+#copy{background:var(--accent);color:white;width:100%;padding:12px;justify-content:center;border-radius:12px;font-weight:700;margin-top:14px}
+#copy:hover{background:#0c514b}#status{color:var(--accent);font-weight:650}#status:not(:empty),.help{margin-top:12px}
+#status.error{color:var(--alert)}.private{align-items:flex-start;gap:7px;margin:16px 0 0}.private svg{margin-top:2px}
+@media(max-height:620px){aside{position:static}}
+@media(max-width:780px){main{padding:22px 15px 32px}.layout{grid-template-columns:100%;gap:14px}aside{position:static}.box{padding:18px}
+.tabs{margin:20px 0 14px}.tabs a{font-size:15px;gap:6px}.tabs svg{display:none} #answers{max-height:none;font-size:16px}}
+@media(max-width:460px){.tabs{gap:1px;padding:4px}.tabs a{font-size:clamp(12px,3.6vw,15px)}.box{padding:16px 13px}.choice{padding:10px}.custom .choice{padding:7px 10px}.choices{grid-template-columns:1fr}.controls button{padding:9px 6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M4 4v13h16V4M12 17v5M9 22h6M8 13l3-4 3 2 2-3"/></svg>Presentation Studio</div>
+<h1>互動選單備用表單</h1>
+<p class="intro">選擇剛才停下的步驟，只填想補充或修改的項目。複製答案後，貼回原對話。</p>
+</header>
+<nav class="tabs" aria-label="選擇目前步驟">
+<a href="#mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M9 12h12"/></svg>選擇模式</a>
+<a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6"/></svg>簡報內容規劃</a>
+<a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>製作設定</a>
+</nav>
+<noscript>請開啟瀏覽器的 JavaScript，或直接在原對話回覆「重開選單」。</noscript>
+<div class="layout" hidden>
+<div class="box" id="questions">
+<section data-step="mode" aria-label="選擇模式"></section>
+<section data-step="plan" aria-label="簡報內容規劃"></section>
+<section data-step="settings" aria-label="製作設定">
+<div class="controls" role="group" aria-label="篩選適用題目">
+<p>依原對話篩選題目，這裡不會更改製作模式。</p>
+<button type="button" data-source="draft">從主題或資料製作</button>
+<button type="button" data-source="redesign">保留內容重新設計</button>
+</div>
+</section>
+</div>
+<aside>
+<div class="box">
+<div class="heading"><h2 id="preview">本次補填內容</h2><span id="count" aria-live="polite"></span></div>
+<textarea readonly rows="7" id="answers" aria-labelledby="preview" aria-describedby="help" placeholder="選擇或輸入後，這裡會顯示要貼回的內容。" spellcheck="false" autocomplete="off"></textarea>
+<button id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>複製已填答案</button>
+<p role="status" id="status"></p>
+<p id="help" class="help">只複製目前步驟的已選答案。貼回後，請在原對話確認製作。</p>
+</div>
+<p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>表單只在此頁處理，不會上傳。重新整理會清空內容，請勿填入個資或機密資料。</p>
+</aside>
+</div>
+</main>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const tabs = [...document.querySelectorAll(".tabs a")];
+const filters = [...document.querySelectorAll("[data-source]")];
+const fields = [];
+const answers = $("#answers"), statusLine = $("#status");
+let step, source = "redesign", revision = 0;
+function element(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+function field(stage, id, title, options, placeholder, opts = {}) {
+  const section = $('[data-step="' + stage + '"]');
+  const box = element(section, "div", "", "group");
+  box.setAttribute("role","group");
+  const head = element(box,"div","","heading");
+  const name = element(head,"h2",title);
+  name.id = id;
+  box.setAttribute("aria-labelledby",id);
+  const skip = element(head,"button","略過這題","skip");
+  skip.type = "button";
+  element(box,"p",opts.hint,"hint");
+  const rows = element(box,"div","","choices" + (opts.wide ? " wide" : ""));
+  function makeChoice(parent, label, hint) {
+    const row = element(parent,"label","","choice");
+    const input = element(row,"input");
+    input.type = opts.multiple ? "checkbox" : "radio";
+    input.name = id;
+    input.autocomplete = "off";
+    input.value = label;
+    const caption = element(row,"span",label);
+    if (hint) element(caption,"small",hint);
+    return input;
+  }
+  const choices = options.map(item => Array.isArray(item) ? makeChoice(rows,...item) : makeChoice(rows,item));
+  const custom = element(box,"div","","custom");
+  const other = makeChoice(custom,"其他／自行填寫");
+  const text = element(custom,"textarea");
+  text.rows = 1;
+  text.placeholder = placeholder;
+  text.autocomplete = "off";
+  text.spellcheck = false;
+  text.setAttribute("aria-label",title + "・其他／自行填寫");
+  other.addEventListener("change",() => { if (other.checked) text.focus(); });
+  text.addEventListener("input",() => { other.checked = !!text.value.trim(); });
+  skip.addEventListener("click",() => {
+    for (const input of [...choices,other]) input.checked = false;
+    update();
+    choices[0].focus();
+  });
+  fields.push({stage,id,title,box,choices,other,text,skip,opts});
+  return choices;
+}
+const modes = field("mode","modeChoice","製作模式",[
+  ["從主題或大綱製作","已有想法，希望先規劃每頁內容。"],
+  ["把資料整理成簡報","用現有文件或筆記整理出重點。"],
+  ["保留內容重新設計","沿用原文、截圖和數據圖表，重新安排版面。"]
+],"例如，沿用簡報內容，僅調整視覺設計",{wide:true});
+field("plan","audience","閱聽對象",["一般民眾","專業人員","內部同仁"],"例如，剛到職的同仁",{multiple:true,hint:"可複選，也能自行補充。"});
+field("plan","purpose","簡報用途",["課程教學","工作報告","對外演講"],"例如，交接前的情境演練",{multiple:true,hint:"可複選，也能自行補充。"});
+field("plan","length","簡報篇幅",["7 頁","12 頁","依內容自動安排"],"例如，10 分鐘，含封面共 8 頁");
+const forms = field("settings","format","簡報形式",[
+  ["圖像式","每頁是一張完整的投影片圖片。"],
+  ["可編輯・快速型","以原文和既有資料為主，少配圖。"],
+  ["可編輯・精緻型","依內容構圖，可分層調整文字、圖示和圖片。"]
+],"例如，需要能個別移動每張圖片",{wide:true});
+field("settings","original","原有圖片怎麼處理？",["沿用原圖","超擬真重繪原圖","重新配圖"],"例如，只重繪示意插圖",{
+  source:"redesign",label:"原有圖片",hint:"截圖和數據圖表沿用原件。精緻型重新配圖時，依內容決定是否使用主圖、圖示、小插畫或獨立底圖。"});
+field("settings","empty","無圖頁要不要配圖？",["維持無圖","依內容自動配圖"],"例如，只有流程頁可以配圖",{source:"redesign",label:"無圖頁"});
+field("settings","art","配圖範圍",["依內容自動配圖","不加新圖"],"例如，只有教學步驟才配圖",{source:"draft"});
+field("settings","media","圖片風格",["依內容自動","寫實照片","插圖"],"例如，溫暖的水彩插畫",{hint:"只影響已允許新增或重繪的圖片。"});
+field("settings","layers","精緻型配圖偏好",["可編輯圖示","去背小插畫","主圖","獨立底圖"],"例如，流程用線條圖示，封面搭配底圖",{
+  multiple:true,label:"允許配圖時依內容選用",hint:"可複選。只用在允許配圖的地方，不必每頁都放圖。"});
+field("settings","prose","文字處理",["保留原文","允許潤稿"],"例如，只修正標點符號",{source:"redesign"});
+field("settings","style","版面風格",["自動搭配","預設風格","我的風格庫","上傳風格檔"],"例如，預設 02，或深藍搭配大面積留白",{
+  hint:"可直接填寫風格編號、名稱或描述。風格檔請留在原對話。"});
+field("settings","delivery","交付檔案",["PowerPoint","Google 簡報","圖表試算表"],"例如，另附一份 PDF",{
+  multiple:true,label:"補充交付檔案",hint:"可複選，原先指定的檔案仍保留。有可編輯圖表時，可一併索取來源試算表。"});
+function update() {
+  revision++;
+  statusLine.textContent = "";
+  statusLine.className = "";
+  for (const button of filters) button.setAttribute("aria-pressed",String(button.dataset.source === source));
+  const lines = [];
+  let missing;
+  for (const f of fields) {
+    f.box.hidden = (f.opts.source && source !== f.opts.source) || (f.id === "layers" && !forms[2].checked);
+    f.text.removeAttribute("aria-invalid");
+    if (f.stage !== step || f.box.hidden) continue;
+    const selected = f.choices.filter(input => input.checked).map(input => input.value);
+    f.skip.hidden = !selected.length && !f.other.checked;
+    if (f.other.checked) {
+      if (f.text.value.trim()) selected.push(f.text.value.trim().replace(/\n/g,"\n　　"));
+      else if (!missing) missing = f;
+    }
+    if (selected.length) lines.push((f.opts.label || f.title) + "　" + selected.join("、"));
+  }
+  $("#count").textContent = lines.length + " 題";
+  const label = $(".tabs [aria-current]").textContent;
+  answers.value = lines.length && !missing ? [
+    "簡報設定補填（" + label + "）",...lines,"","只更新上列欄位，其餘沿用原對話，這次不啟動製作。"
+  ].join("\n") : "";
+  answers.placeholder = missing ? "請填寫「" + missing.title + "」或略過這題。" : "選擇或輸入後，這裡會顯示要貼回的內容。";
+  return missing;
+}
+function openStep() {
+  const active = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+  step = active.hash.slice(1);
+  for (const tab of tabs) {
+    if (tab === active) tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+  }
+  for (const section of document.querySelectorAll("[data-step]")) section.hidden = section.dataset.step !== step;
+  update();
+  $(".layout").hidden = false;
+}
+$("#questions").addEventListener("input",event => {
+  if (modes.includes(event.target)) source = modes[2].checked ? "redesign" : "draft";
+  update();
+});
+for (const button of filters) button.addEventListener("click",() => { source = button.dataset.source; update(); });
+$("#copy").addEventListener("click",async () => {
+  const missing = update(), request = revision;
+  if (!answers.value) {
+    statusLine.className = "error";
+    statusLine.textContent = missing ? answers.placeholder : "請先選擇或填寫一個項目。";
+    if (missing) {
+      missing.text.setAttribute("aria-invalid","true");
+      missing.text.focus();
+    } else fields.find(f => f.stage === step && !f.box.hidden).choices[0].focus();
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(answers.value);
+    if (request === revision) statusLine.textContent = "已複製，請貼回原對話並送出。";
+  } catch {
+    if (request !== revision) return;
+    answers.focus();
+    answers.select();
+    statusLine.textContent = "瀏覽器未能自動複製。請手動複製上方文字，貼回原對話。";
+  }
+});
+window.addEventListener("hashchange",openStep);
+openStep();
+</script>
+</body>
+</html>
