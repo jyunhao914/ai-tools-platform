@@ -543,14 +543,14 @@
     "seo_og_image": "https://jyunhao914.github.io/ai-tools-platform/assets/og-home-j-logo.jpg",
     "announcement": "",
     "announcement_visible": "false",
-    "site_updated": "2026-12-12T12:47:13.289Z",
+    "site_updated": "2026-12-28T02:07:57.299Z",
     "site_scene": "",
     "home_featured": [
-      "1785291000000",
-      "1776513173234",
-      "tool_minicut",
       "presentation-studio",
       "academic-poster-studio",
+      "tool_minicut",
+      "1776513173234",
+      "1785291000000",
       "1776533629224"
     ]
   },
