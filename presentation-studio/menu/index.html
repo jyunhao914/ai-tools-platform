@@ -6,12 +6,12 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
-<title>備用表單｜Presentation Studio</title>
+<title>備用表單｜Presentation Studio 0.1.93</title>
 <style>
 :root{--paper:#f6f7f2;--ink:#152f37;--muted:#536970;--accent:#11665e;--line:#d7e2df;--tint:#eaf6f0;--alert:#a13720;
   font:16px/1.55 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box} [hidden]{display:none!important} body,h1,h2,p{margin:0} main{max-width:1050px;margin:auto;padding:32px 28px 56px}
-button,textarea{font:inherit;color:inherit} button,a,label{cursor:pointer} button{background:none;border:0;padding:0}
+button,textarea,input[type=text]{font:inherit;color:inherit} button,a,label{cursor:pointer} button{background:none;border:0;padding:0}
 :focus-visible{outline:3px solid #187dce;outline-offset:3px}
 svg{height:1.25em;width:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .brand,.heading,.choice,.tabs a,#copy,.controls,.private{display:flex;align-items:center;gap:10px}
@@ -35,14 +35,19 @@ h2{font-size:19px;font-weight:720;line-height:1.5}
 .wide{grid-template-columns:1fr}
 .choice{padding:11px 12px;border-radius:11px;border:1px solid var(--line);line-height:1.45}
 .choice:hover{background:#f7faf9;border-color:var(--accent)}.choice:has(:checked){background:var(--tint);border-color:var(--accent)}
-input{margin:0;width:19px;height:19px;accent-color:var(--accent);flex:none}
+input:not([type=text]){margin:0;width:19px;height:19px;accent-color:var(--accent);flex:none}
 .choice:has(:checked) span{font-weight:680;color:var(--accent)}
 small{display:block;font-weight:400;margin-top:2px}
 .custom{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:8px}
 .custom .choice{border:0;padding:10px 3px 10px 12px;background:transparent;font-size:15px}
-textarea{min-width:0;width:100%;padding:10px 12px;line-height:1.5;border:1px solid #b9ceca;border-radius:10px;resize:vertical;display:block}
-textarea::placeholder{color:#637779}.custom textarea{flex:1 1 220px;min-height:46px;max-height:10rem;field-sizing:content}
-textarea[aria-invalid]{border-color:var(--alert)}
+textarea,input[type=text]{min-width:0;width:100%;padding:10px 12px;line-height:1.5;border:1px solid #b9ceca;border-radius:10px;resize:vertical;display:block}
+textarea::placeholder,input::placeholder{color:#637779}.custom textarea{flex:1 1 220px;min-height:46px;max-height:10rem;field-sizing:content}
+.custom input[type=text]{resize:none;flex:1 1 260px;min-height:46px}
+.custom>label:not(.choice){font-weight:650;font-size:15px}
+.effective{color:var(--accent);font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+.effective+.skip{margin-top:4px}
+.delivery-option{display:flex;gap:9px;align-items:center;margin:10px 0}
+textarea[aria-invalid],input[aria-invalid]{border-color:var(--alert)}
 .controls{gap:8px;flex-wrap:wrap;font-size:15px}
 .controls p{width:100%;color:var(--muted)}
 .controls button{border:1px solid var(--line);padding:9px 15px;border-radius:12px;flex:auto}
@@ -61,7 +66,7 @@ textarea[aria-invalid]{border-color:var(--alert)}
 <body>
 <main>
 <header>
-<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M4 4v13h16V4M12 17v5M9 22h6M8 13l3-4 3 2 2-3"/></svg>Presentation Studio</div>
+<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M4 4v13h16V4M12 17v5M9 22h6M8 13l3-4 3 2 2-3"/></svg>Presentation Studio 0.1.93</div>
 <h1>互動選單備用表單</h1>
 <p class="intro">選擇剛才停下的步驟，只填想補充或修改的項目。複製答案後，貼回原對話。</p>
 </header>
@@ -89,7 +94,7 @@ textarea[aria-invalid]{border-color:var(--alert)}
 <textarea readonly rows="7" id="answers" aria-labelledby="preview" aria-describedby="help" placeholder="選擇或輸入後，這裡會顯示要貼回的內容。" spellcheck="false" autocomplete="off"></textarea>
 <button id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>複製已填答案</button>
 <p role="status" id="status"></p>
-<p id="help" class="help">只複製目前步驟的已選答案。貼回後，請在原對話確認製作。</p>
+<p id="help" class="help">只複製目前步驟的有效答案，沒填的沿用原設定。貼回後不會開始製作，請在原對話核對設定並確認一次。</p>
 </div>
 <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>表單只在此頁處理，不會上傳。重新整理會清空內容，請勿填入個資或機密資料。</p>
 </aside>
@@ -135,21 +140,49 @@ function field(stage, id, title, options, placeholder, opts = {}) {
   }
   const choices = options.map(item => Array.isArray(item) ? makeChoice(rows,...item) : makeChoice(rows,item));
   const custom = element(box,"div","","custom");
-  const other = makeChoice(custom,"其他／自行填寫");
-  const text = element(custom,"textarea");
-  text.rows = 1;
+  const lengthField = id === "length";
+  const other = lengthField ? null : makeChoice(custom,"其他／自行填寫");
+  const text = element(custom,lengthField ? "input" : "textarea");
+  text.id = "custom-" + id;
+  text.name = "custom_" + id;
+  if (lengthField) {
+    text.type = "text";
+    const label = document.createElement("label");
+    label.htmlFor = text.id;
+    label.textContent = "自訂頁數";
+    custom.prepend(label);
+  } else {
+    text.rows = 1;
+    text.setAttribute("aria-label",title + "・其他／自行填寫");
+    other.addEventListener("change",() => { if (other.checked) text.focus(); });
+  }
   text.placeholder = placeholder;
   text.autocomplete = "off";
   text.spellcheck = false;
-  text.setAttribute("aria-label",title + "・其他／自行填寫");
-  other.addEventListener("change",() => { if (other.checked) text.focus(); });
-  text.addEventListener("input",() => { other.checked = !!text.value.trim(); });
-  skip.addEventListener("click",() => {
-    for (const input of [...choices,other]) input.checked = false;
-    update();
-    choices[0].focus();
+  const effective = lengthField ? element(box,"p","","effective") : null;
+  const reuse = lengthField ? element(box,"button","改用自填內容","skip") : null;
+  if (lengthField) {
+    effective.setAttribute("role","status");
+    reuse.type = "button";
+    reuse.addEventListener("click",() => {
+      for (const input of choices) input.checked = false;
+      update();
+      text.focus();
+    });
+  }
+  text.addEventListener("input",() => {
+    if (other) other.checked = !!text.value.trim();
+    else for (const input of choices) input.checked = false;
   });
-  fields.push({stage,id,title,box,choices,other,text,skip,opts});
+  skip.addEventListener("click",() => {
+    for (const input of choices) input.checked = false;
+    if (other) other.checked = false;
+    text.value = "";
+    if (id === "delivery") resetDelivery();
+    update();
+    (id === "delivery" ? editDelivery : choices[0]).focus();
+  });
+  fields.push({stage,id,title,box,choices,other,text,skip,opts,effective,reuse,rows,custom});
   return choices;
 }
 const modes = field("mode","modeChoice","製作模式",[
@@ -159,41 +192,83 @@ const modes = field("mode","modeChoice","製作模式",[
 ],"例如，沿用簡報內容，僅調整視覺設計",{wide:true});
 field("plan","audience","閱聽對象",["一般民眾","專業人員","內部同仁"],"例如，剛到職的同仁",{multiple:true,hint:"可複選，也能自行補充。"});
 field("plan","purpose","簡報用途",["課程教學","工作報告","對外演講"],"例如，交接前的情境演練",{multiple:true,hint:"可複選，也能自行補充。"});
-field("plan","length","簡報篇幅",["7 頁","12 頁","依內容自動安排"],"例如，10 分鐘，含封面共 8 頁");
+field("plan","length","簡報篇幅",["7 頁","12 頁","依內容自動安排"],"例如，17 頁、10 分鐘",{
+  hint:"直接輸入即可採用，頁數包含封面與結尾。再點上方選項就會切回預設。"});
 const forms = field("settings","format","簡報形式",[
   ["圖像式","每頁是一張完整的投影片圖片。"],
   ["可編輯・快速型","以原文和既有資料為主，少配圖。"],
-  ["可編輯・精緻型","依內容構圖，可分層調整文字、圖示和圖片。"]
+  ["可編輯・精緻型","依內容構圖，可分層調整文字、主圖、去背小圖、圖示和底圖。"]
 ],"例如，需要能個別移動每張圖片",{wide:true});
+field("settings","style","版面風格",["自動搭配","預設風格","我的風格庫","上傳風格檔"],"例如，預設 02，或深藍搭配大面積留白",{
+  hint:"可直接填寫風格編號、名稱或描述。選風格仍會依內容重新構圖。風格檔請留在原對話。"});
 field("settings","original","原有圖片怎麼處理？",["沿用原圖","超擬真重繪原圖","重新配圖"],"例如，只重繪示意插圖",{
   source:"redesign",label:"原有圖片",hint:"截圖和數據圖表沿用原件。精緻型重新配圖時，依內容決定是否使用主圖、圖示、小插畫或獨立底圖。"});
 field("settings","empty","無圖頁要不要配圖？",["維持無圖","依內容自動配圖"],"例如，只有流程頁可以配圖",{source:"redesign",label:"無圖頁"});
-field("settings","art","配圖範圍",["依內容自動配圖","不加新圖"],"例如，只有教學步驟才配圖",{source:"draft"});
+field("settings","art","配圖範圍",["依內容自動配圖","不加新圖","逐頁指定"],"例如，只有教學步驟才配圖",{source:"draft"});
 field("settings","media","圖片風格",["依內容自動","寫實照片","插圖"],"例如，溫暖的水彩插畫",{hint:"只影響已允許新增或重繪的圖片。"});
 field("settings","layers","精緻型配圖偏好",["可編輯圖示","去背小插畫","主圖","獨立底圖"],"例如，流程用線條圖示，封面搭配底圖",{
   multiple:true,label:"允許配圖時依內容選用",hint:"可複選。只用在允許配圖的地方，不必每頁都放圖。"});
 field("settings","prose","文字處理",["保留原文","允許潤稿"],"例如，只修正標點符號",{source:"redesign"});
-field("settings","style","版面風格",["自動搭配","預設風格","我的風格庫","上傳風格檔"],"例如，預設 02，或深藍搭配大面積留白",{
-  hint:"可直接填寫風格編號、名稱或描述。風格檔請留在原對話。"});
-field("settings","delivery","交付檔案",["PowerPoint","Google 簡報","圖表試算表"],"例如，另附一份 PDF",{
-  multiple:true,label:"補充交付檔案",hint:"可複選，原先指定的檔案仍保留。有可編輯圖表時，可一併索取來源試算表。"});
+field("settings","exceptions","逐頁／逐圖調整",["回到原對話看縮圖逐項調整"],"例如，第 2 頁左圖沿用，右圖改為插畫",{
+  hint:"可只填例外。若要看原圖再選，請在原對話逐項指定。"});
+const files = field("settings","delivery","交付檔案",["PowerPoint","Google 簡報","Google 試算表"],"例如，圖表要能連動更新",{
+  multiple:true,hint:"沒修改就沿用原對話。若要改交付清單，請勾選這次要拿到的全部檔案。"});
+const delivery = fields.find(f => f.id === "delivery");
+function deliveryToggle(caption) {
+  const label = document.createElement("label");
+  label.className = "delivery-option";
+  const input = element(label,"input");
+  input.type = "checkbox";
+  input.autocomplete = "off";
+  element(label,"span",caption);
+  delivery.box.insertBefore(label,delivery.rows);
+  return input;
+}
+const editDelivery = deliveryToggle("修改交付清單");
+const hasData = deliveryToggle("原稿有可核對的圖表數據（僅有截圖請勿勾選）");
+const chartNotice = element(delivery.box,"p","","effective");
+chartNotice.setAttribute("role","status");
+function resetDelivery() {
+  editDelivery.checked = false;
+  hasData.checked = false;
+  for (const file of files) file.checked = true;
+}
+resetDelivery();
+function showDelivery() {
+  delivery.rows.hidden = delivery.custom.hidden = hasData.parentElement.hidden = !editDelivery.checked;
+  files[2].parentElement.hidden = !hasData.checked;
+  chartNotice.textContent = !editDelivery.checked || !files[1].checked ? "" :
+    !hasData.checked || !files[2].checked ? "未選試算表，Google 簡報中的圖表會以靜態方式呈現，無法連動更新。" :
+    "有可用資料時，Google 簡報的圖表會連結到 Google 試算表。";
+}
 function update() {
   revision++;
   statusLine.textContent = "";
   statusLine.className = "";
   for (const button of filters) button.setAttribute("aria-pressed",String(button.dataset.source === source));
+  showDelivery();
   const lines = [];
   let missing;
   for (const f of fields) {
     f.box.hidden = (f.opts.source && source !== f.opts.source) || (f.id === "layers" && !forms[2].checked);
     f.text.removeAttribute("aria-invalid");
     if (f.stage !== step || f.box.hidden) continue;
-    const selected = f.choices.filter(input => input.checked).map(input => input.value);
-    f.skip.hidden = !selected.length && !f.other.checked;
-    if (f.other.checked) {
+    if (f === delivery && !editDelivery.checked) {
+      f.skip.hidden = true;
+      continue;
+    }
+    const selected = f.choices.filter(input => input.checked && !input.parentElement.hidden).map(input => input.value);
+    if (f === delivery && !selected.length && !missing) missing = f;
+    if (f.effective) {
+      const custom = f.text.value.trim();
+      f.reuse.hidden = !custom || !selected.length;
+      if (!selected.length && custom) selected.push(custom);
+      f.effective.textContent = selected.length ? "目前採用「" + selected[0] + "」" : "沿用原對話的篇幅";
+    } else if (f.other.checked) {
       if (f.text.value.trim()) selected.push(f.text.value.trim().replace(/\n/g,"\n　　"));
       else if (!missing) missing = f;
     }
+    f.skip.hidden = !selected.length && !f.other?.checked && f !== delivery;
     if (selected.length) lines.push((f.opts.label || f.title) + "　" + selected.join("、"));
   }
   $("#count").textContent = lines.length + " 題";
@@ -201,7 +276,9 @@ function update() {
   answers.value = lines.length && !missing ? [
     "簡報設定補填（" + label + "）",...lines,"","只更新上列欄位，其餘沿用原對話，這次不啟動製作。"
   ].join("\n") : "";
-  answers.placeholder = missing ? "請填寫「" + missing.title + "」或略過這題。" : "選擇或輸入後，這裡會顯示要貼回的內容。";
+  answers.placeholder = missing === delivery && !files.some(input => input.checked && !input.parentElement.hidden)
+    ? "請至少勾選一項交付檔案，或略過這題。"
+    : missing ? "請填寫「" + missing.title + "」或略過這題。" : "選擇或輸入後，這裡會顯示要貼回的內容。";
   return missing;
 }
 function openStep() {
@@ -226,8 +303,11 @@ $("#copy").addEventListener("click",async () => {
     statusLine.className = "error";
     statusLine.textContent = missing ? answers.placeholder : "請先選擇或填寫一個項目。";
     if (missing) {
-      missing.text.setAttribute("aria-invalid","true");
-      missing.text.focus();
+      if (missing === delivery && !files.some(input => input.checked && !input.parentElement.hidden)) files[0].focus();
+      else {
+        missing.text.setAttribute("aria-invalid","true");
+        missing.text.focus();
+      }
     } else fields.find(f => f.stage === step && !f.box.hidden).choices[0].focus();
     return;
   }
