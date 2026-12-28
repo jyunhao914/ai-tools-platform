@@ -1,0 +1,10 @@
+{
+  "package": "presentation-studio-text",
+  "version": "0.1.89",
+  "entry": "skills/studio-flow/SKILL.md",
+  "tools": {
+    "url": "https://jyunhao914.github.io/ai-tools-platform/presentation-studio/chat/0.1.89/tools.zip",
+    "bytes": 2592841,
+    "sha256": "d4e041f902c2f7e6ed4954c2fba3cae3428f0939e75ee2ce68c63656dcd2c1d8"
+  }
+}
