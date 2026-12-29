@@ -1,14 +1,14 @@
 {
   "status": "released",
   "supported_client": "chatgpt_plugin",
-  "version": "0.1.94",
-  "filename": "presentation-studio-text-0.1.94.zip",
-  "bytes": 2618840,
-  "sha256": "8cd09a9f1084a079d5553e4fc4cdd84dae9b1664c4a1d53b2cac9e4ff72a4c82",
-  "download_url": "https://drive.google.com/file/d/1tPAxYSnY0zXzmU7RGr13XONK7tK20sf1/view?usp=drivesdk",
+  "version": "0.1.95",
+  "filename": "presentation-studio-text-0.1.95.zip",
+  "bytes": 2621693,
+  "sha256": "1aac7d3f353715809b30e033884cd5254e7669993f3c6631714c6e26625d85c7",
+  "download_url": "https://drive.google.com/file/d/18t7TFbjVA5r7SpsubGDURETCf0eIsvDQ/view?usp=drivesdk",
   "release_date": "2026-12-29",
   "chat_entry": {
     "scope": "current_chat",
-    "release_url": "https://jyunhao914.github.io/ai-tools-platform/presentation-studio/chat/0.1.94/release.json"
+    "release_url": "https://jyunhao914.github.io/ai-tools-platform/presentation-studio/chat/0.1.95/release.json"
   }
 }
